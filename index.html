@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake Nokia Moderno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-panel" aria-label="Juego Snake">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">Nokia classic</p>
+          <h1>Snake</h1>
+        </div>
+        <button class="icon-button" id="soundButton" type="button" aria-label="Activar o silenciar sonido" title="Sonido">
+          <span id="soundIcon">♪</span>
+        </button>
+      </div>
+
+      <div class="stats" aria-label="Marcador">
+        <div class="stat">
+          <span>Puntos</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="stat">
+          <span>Mejor</span>
+          <strong id="bestScore">0</strong>
+        </div>
+        <div class="stat">
+          <span>Nivel</span>
+          <strong id="level">1</strong>
+        </div>
+      </div>
+
+      <div class="screen-frame">
+        <canvas id="gameCanvas" width="480" height="480" aria-label="Tablero de Snake"></canvas>
+        <div class="overlay" id="overlay">
+          <p class="overlay-kicker" id="overlayKicker">Listo</p>
+          <h2 id="overlayTitle">Presiona iniciar</h2>
+          <p id="overlayText">Usa las flechas, WASD o los controles del celular.</p>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button class="primary-button" id="startButton" type="button">Iniciar</button>
+        <button class="ghost-button" id="pauseButton" type="button">Pausar</button>
+      </div>
+    </section>
+
+    <aside class="side-panel" aria-label="Controles">
+      <div class="phone-badge">
+        <span class="signal"></span>
+        <span>3310 mode</span>
+      </div>
+
+      <div class="dpad" aria-label="Controles tactiles">
+        <button type="button" class="dpad-button up" data-direction="up" aria-label="Arriba">▲</button>
+        <button type="button" class="dpad-button left" data-direction="left" aria-label="Izquierda">◀</button>
+        <button type="button" class="dpad-button center" id="centerButton" aria-label="Iniciar o pausar">●</button>
+        <button type="button" class="dpad-button right" data-direction="right" aria-label="Derecha">▶</button>
+        <button type="button" class="dpad-button down" data-direction="down" aria-label="Abajo">▼</button>
+      </div>
+
+      <div class="tips">
+        <p>Flechas / WASD</p>
+        <p>Espacio para pausar</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
