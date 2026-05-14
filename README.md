@@ -1,0 +1,1 @@
+En este reposirio estara el juego snake usando html, css y js
