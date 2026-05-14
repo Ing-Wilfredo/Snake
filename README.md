@@ -8,3 +8,6 @@ Abre `index.html` en el navegador.
 - Espacio: pausar o continuar.
 - Enter: iniciar.
 - En celular: usa el control tactil en pantalla.
+
+
+https://ing-wilfredo.github.io/Snake/
