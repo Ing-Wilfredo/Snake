@@ -1,5 +1,6 @@
 const canvas = document.querySelector("#gameCanvas");
 const ctx = canvas.getContext("2d");
+const screenFrame = document.querySelector(".screen-frame");
 
 const scoreEl = document.querySelector("#score");
 const bestScoreEl = document.querySelector("#bestScore");
@@ -31,6 +32,8 @@ let speed;
 let loopId;
 let gameState = "ready";
 let soundEnabled = true;
+let touchStartX = 0;
+let touchStartY = 0;
 
 const tones = {
   eat: 660,
@@ -335,7 +338,36 @@ function handleKeydown(event) {
   }
 }
 
+function handleTouchStart(event) {
+  const touch = event.changedTouches[0];
+
+  touchStartX = touch.clientX;
+  touchStartY = touch.clientY;
+}
+
+function handleTouchEnd(event) {
+  const touch = event.changedTouches[0];
+  const deltaX = touch.clientX - touchStartX;
+  const deltaY = touch.clientY - touchStartY;
+  const minSwipe = 24;
+
+  if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < minSwipe) {
+    return;
+  }
+
+  event.preventDefault();
+
+  if (Math.abs(deltaX) > Math.abs(deltaY)) {
+    changeDirection(deltaX > 0 ? "right" : "left");
+    return;
+  }
+
+  changeDirection(deltaY > 0 ? "down" : "up");
+}
+
 document.addEventListener("keydown", handleKeydown);
+screenFrame.addEventListener("touchstart", handleTouchStart, { passive: true });
+screenFrame.addEventListener("touchend", handleTouchEnd, { passive: false });
 
 document.querySelectorAll("[data-direction]").forEach((button) => {
   button.addEventListener("click", () => changeDirection(button.dataset.direction));
